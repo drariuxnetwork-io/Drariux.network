@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drariux Network - IPFS Version</title>
+    <meta name="description" content="Ecosistema Web3 Gaming en IPFS - Drariux Network">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/ipfs.css">
+    
+    <!-- SUI SDK -->
+    <script src="https://unpkg.com/@mysten/sui.js@0.45.1/dist/index.umd.min.js"></script>
+    
+    <!-- Chart.js for real charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- IPFS -->
+    <script src="https://cdn.jsdelivr.net/npm/ipfs-http-client@60.0.1/dist/index.min.js"></script>
+</head>
+<body>
+    <!-- Banner Space -->
+    <div class="banner-container" id="bannerContainer">
+        <!-- Space for dynamic banners -->
+    </div>
+
+    <!-- Navegación -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-dragon"></i>
+                <span>DRARIUX</span>
+            </a>
+            
+            <ul class="nav-menu">
+                <li><a href="#home">Inicio</a></li>
+                <li><a href="JablixArena/">Jablix Arena</a></li>
+                <li><a href="AltriuxTribal/">Altriux Tribal</a></li>
+                <li><a href="swap/">Swap</a></li>
+                <li><a href="marketplace/">Marketplace</a></li>
+            </ul>
+            
+            <button class="btn btn-wallet" id="walletBtn">
+                <i class="fas fa-wallet"></i>
+                <span id="walletText">Conectar Wallet</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>DRARIUX ECOSYSTEM</h1>
+                <p>Ecosistema de gaming Web3 descentralizado en IPFS</p>
+                
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalPlayers">Cargando...</div>
+                        <div class="stat-label">Jugadores Activos</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalBattles">Cargando...</div>
+                        <div class="stat-label">Batallas Realizadas</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalVolume">Cargando...</div>
+                        <div class="stat-label">Volumen Total</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DRARIUXCOIN Chart Section -->
+    <section class="chart-section">
+        <div class="container">
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h2 class="text-orange">
+                        <i class="fas fa-chart-line"></i>
+                        DRARIUXCOIN (DRC) - Precio en Tiempo Real
+                    </h2>
+                    <div class="chart-info">
+                        <div class="token-info">
+                            <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='%23ff7b25'/><text x='50' y='60' text-anchor='middle' fill='white' font-size='40' font-family='Arial'>D</text></svg>" alt="DRC" class="token-icon">
+                            <div>
+                                <div class="token-name">DRARIUXCOIN</div>
+                                <div class="token-symbol">DRC</div>
+                            </div>
+                        </div>
+                        <div class="price-info">
+                            <div class="current-price" id="currentPrice">$0.00</div>
+                            <div class="price-change" id="priceChange">0.00%</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chart-wrapper">
+                    <canvas id="priceChart"></canvas>
+                </div>
+                
+                <div class="chart-stats">
+                    <div class="chart-stat">
+                        <span class="stat-label">Market Cap:</span>
+                        <span class="stat-value" id="marketCap">$0</span>
+                    </div>
+                    <div class="chart-stat">
+                        <span class="stat-label">Volumen 24h:</span>
+                        <span class="stat-value" id="volume24h">$0</span>
+                    </div>
+                    <div class="chart-stat">
+                        <span class="stat-label">Liquidez:</span>
+                        <span class="stat-value" id="liquidity">$0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ecosystem Stats -->
+    <section class="ecosystem-stats">
+        <div class="container">
+            <h2 class="text-center text-orange mb-3">Estadísticas del Ecosistema</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="activeWallets">Cargando...</div>
+                        <div class="stat-label">Wallets Activas</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-exchange-alt"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="totalTransactions">Cargando...</div>
+                        <div class="stat-label">Transacciones</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-cubes"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="totalNFTs">Cargando...</div>
+                        <div class="stat-label">NFTs Minted</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="totalBattles">Cargando...</div>
+                        <div class="stat-label">Batallas</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- IPFS Sections -->
+    <section class="ipfs-sections">
+        <div class="container">
+            <h2 class="text-center text-orange mb-3">Secciones IPFS</h2>
+            
+            <div class="sections-grid">
+                <div class="section-card">
+                    <div class="section-icon">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h3>DrariuxNetwork</h3>
+                    <p>Metadatos y configuración de red</p>
+                    <a href="DrariuxNetwork/" class="btn btn-secondary">
+                        <i class="fas fa-external-link-alt"></i>
+                        Explorar
+                    </a>
+                </div>
+                
+                <div class="section-card">
+                    <div class="section-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <h3>JablixArena</h3>
+                    <p>Datos de monstruos y batallas</p>
+                    <a href="JablixArena/" class="btn btn-secondary">
+                        <i class="fas fa-external-link-alt"></i>
+                        Explorar
+                    </a>
+                </div>
+                
+                <div class="section-card">
+                    <div class="section-icon">
+                        <i class="fas fa-castle"></i>
+                    </div>
+                    <h3>AltriuxTribal</h3>
+                    <p>Datos de tierras y construcciones</p>
+                    <a href="AltriuxTribal/" class="btn btn-secondary">
+                        <i class="fas fa-external-link-alt"></i>
+                        Explorar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wallet Status -->
+    <div class="wallet-status-container">
+        <div class="container">
+            <div class="wallet-status" id="walletStatus">
+                <i class="fas fa-circle" style="color: #dc3545;"></i>
+                <span>Wallet desconectada</span>
+            </div>
+            
+            <div class="wallet-info" id="walletInfo" style="display: none;">
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="label">Dirección:</span>
+                        <span class="value" id="walletAddress">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Balance SUI:</span>
+                        <span class="value" id="suiBalance">0</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Balance DRC:</span>
+                        <span class="value" id="drcBalance">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer style="background: var(--marine-medium); padding: 2rem 0; margin-top: 4rem; border-top: 1px solid rgba(255, 123, 37, 0.2);">
+        <div class="container text-center">
+            <div class="logo" style="justify-content: center; margin-bottom: 1rem;">
+                <i class="fas fa-dragon"></i>
+                <span>DRARIUX NETWORK</span>
+            </div>
+            <p class="text-gray">© 2025 Drariux Network. Desplegado en IPFS.</p>
+            <p class="text-gray mt-1">Ecosistema Web3 descentralizado en SUI Blockchain</p>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <!-- Wallet Connection Modal -->
+    <div class="modal" id="walletModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Conectar Wallet</h3>
+                <button class="close-btn" id="closeWalletModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="mt-2">
+                <p class="text-gray mb-2">Selecciona tu wallet preferida:</p>
+                
+                <div class="grid grid-1 gap-2">
+                    <button class="btn btn-secondary" id="connectSlush">
+                        <i class="fas fa-wallet"></i>
+                        Slush Wallet
+                    </button>
+                    
+                    <button class="btn btn-secondary" id="connectMartian">
+                        <i class="fas fa-rocket"></i>
+                        Martian Wallet
+                    </button>
+                    
+                    <button class="btn btn-secondary" id="connectSuiet">
+                        <i class="fas fa-cube"></i>
+                        Suiet Wallet
+                    </button>
+                </div>
+                
+                <div class="mt-2 text-center">
+                    <p class="text-gray" style="font-size: 0.9rem;">
+                        <i class="fas fa-info-circle"></i>
+                        Asegúrate de tener la extensión instalada en tu navegador
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/ipfs.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

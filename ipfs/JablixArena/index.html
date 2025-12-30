@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JablixArena - Metadatos de Monstruos</title>
+    <meta name="description" content="Metadatos de monstruos NFT y batallas para Jablix Arena">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/ipfs.css">
+</head>
+<body>
+    <!-- Navegación -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../" class="logo">
+                <i class="fas fa-dragon"></i>
+                <span>DRARIUX</span>
+            </a>
+            
+            <ul class="nav-menu">
+                <li><a href="../">Inicio</a></li>
+                <li><a href="../DrariuxNetwork/">DrariuxNetwork</a></li>
+                <li><a href="../AltriuxTribal/">Altriux Tribal</a></li>
+                <li><a href="../swap/">Swap</a></li>
+                <li><a href="../marketplace/">Marketplace</a></li>
+            </ul>
+            
+            <button class="btn btn-wallet" id="walletBtn">
+                <i class="fas fa-wallet"></i>
+                <span id="walletText">Conectar Wallet</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="ipfs-container">
+        <!-- Header -->
+        <div class="ipfs-header">
+            <h1 class="text-orange">
+                <i class="fas fa-fire"></i>
+                JABLIXARENA
+            </h1>
+            <p>Metadatos de monstruos NFT y batallas para Jablix Arena</p>
+        </div>
+
+        <!-- Monster Database -->
+        <div class="database-section">
+            <h2 class="text-orange mb-2">
+                <i class="fas fa-database"></i>
+                Base de Datos de Monstruos
+            </h2>
+            
+            <div class="database-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-dragon"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="totalMonsters">Cargando...</div>
+                        <div class="stat-label">Monstruos Registrados</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-swords"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="totalBattles">Cargando...</div>
+                        <div class="stat-label">Batallas Registradas</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="totalTournaments">Cargando...</div>
+                        <div class="stat-label">Torneos Completados</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Monster Types -->
+        <div class="types-section">
+            <h2 class="text-orange mb-2">
+                <i class="fas fa-list"></i>
+                Tipos de Monstruos
+            </h2>
+            
+            <div class="types-grid">
+                <div class="type-card fire">
+                    <div class="type-icon">🔥</div>
+                    <h3>Fuego</h3>
+                    <p>Monstruos de tipo fuego con ataques ígneos</p>
+                    <div class="type-stats">
+                        <span class="count">156 especies</span>
+                        <span class="power">Ataque +25%</span>
+                    </div>
+                </div>
+                
+                <div class="type-card water">
+                    <div class="type-icon">💧</div>
+                    <h3>Agua</h3>
+                    <p>Monstruos acuáticos con habilidades curativas</p>
+                    <div class="type-stats">
+                        <span class="count">142 especies</span>
+                        <span class="power">Defensa +20%</span>
+                    </div>
+                </div>
+                
+                <div class="type-card earth">
+                    <div class="type-icon">🪨</div>
+                    <h3>Tierra</h3>
+                    <p>Monstruos terrestres con alta defensa</p>
+                    <div class="type-stats">
+                        <span class="count">128 especies</span>
+                        <span class="power">HP +30%</span>
+                    </div>
+                </div>
+                
+                <div class="type-card electric">
+                    <div class="type-icon">⚡</div>
+                    <h3>Eléctrico</h3>
+                    <p>Monstruos eléctricos con gran velocidad</p>
+                    <div class="type-stats">
+                        <span class="count">98 especies</span>
+                        <span class="power">Velocidad +40%</span>
+                    </div>
+                </div>
+                
+                <div class="type-card poison">
+                    <div class="type-icon">🐍</div>
+                    <h3>Veneno</h3>
+                    <p>Monstruos tóxicos con ataques especiales</p>
+                    <div class="type-stats">
+                        <span class="count">87 especies</span>
+                        <span class="power">Especial +35%</span>
+                    </div>
+                </div>
+                
+                <div class="type-card dark">
+                    <div class="type-icon">👹</div>
+                    <h3>Oscuro</h3>
+                    <p>Monstruos de las sombras con habilidades únicas</p>
+                    <div class="type-stats">
+                        <span class="count">73 especies</span>
+                        <span class="power">Critico +20%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Battle Records -->
+        <div class="battles-section">
+            <h2 class="text-orange mb-2">
+                <i class="fas fa-history"></i>
+                Registros de Batalla
+            </h2>
+            
+            <div class="battle-filters">
+                <select id="battleTypeFilter">
+                    <option value="all">Todos los tipos</option>
+                    <option value="pvp">PvP</option>
+                    <option value="pve">PvE</option>
+                    <option value="tournament">Torneo</option>
+                </select>
+                
+                <select id="battleResultFilter">
+                    <option value="all">Todos los resultados</option>
+                    <option value="victory">Victoria</option>
+                    <option value="defeat">Derrota</option>
+                </select>
+                
+                <input type="text" id="battleSearch" placeholder="Buscar batallas...">
+            </div>
+            
+            <div class="battle-list" id="battleList">
+                <!-- Battle records populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Tournament History -->
+        <div class="tournaments-section">
+            <h2 class="text-orange mb-2">
+                <i class="fas fa-crown"></i>
+                Historial de Torneos
+            </h2>
+            
+            <div class="tournament-list" id="tournamentList">
+                <!-- Tournament records populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Monster Metadata -->
+        <div class="metadata-section">
+            <h2 class="text-orange mb-2">
+                <i class="fas fa-database"></i>
+                Metadatos de Monstruos
+            </h2>
+            
+            <div class="metadata-grid">
+                <div class="metadata-card">
+                    <h3>Genesis Collection</h3>
+                    <div class="metadata-hash">
+                        <code>QmJablixGenesisHash123456789</code>
+                        <button class="copy-btn" onclick="copyToClipboard('QmJablixGenesisHash123456789')">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <div class="metadata-size">2.3 MB</div>
+                    <div class="metadata-type">JSON</div>
+                </div>
+                
+                <div class="metadata-card">
+                    <h3>Battle Records</h3>
+                    <div class="metadata-hash">
+                        <code>QmBattleRecordsHash987654321</code>
+                        <button class="copy-btn" onclick="copyToClipboard('QmBattleRecordsHash987654321')">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <div class="metadata-size">15.7 MB</div>
+                    <div class="metadata-type">JSON</div>
+                </div>
+                
+                <div class="metadata-card">
+                    <h3>Tournament Results</h3>
+                    <div class="metadata-hash">
+                        <code>QmTournamentHash456789123</code>
+                        <button class="copy-btn" onclick="copyToClipboard('QmTournamentHash456789123')">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <div class="metadata-size">856 KB</div>
+                    <div class="metadata-type">JSON</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- API Endpoints -->
+        <div class="api-section">
+            <h2 class="text-orange mb-2">
+                <i class="fas fa-code"></i>
+                API Endpoints
+            </h2>
+            
+            <div class="api-grid">
+                <div class="api-card">
+                    <h3>Monster API</h3>
+                    <div class="endpoint-list">
+                        <div class="endpoint-item">
+                            <span class="method">GET</span>
+                            <span class="path">/api/v1/monsters</span>
+                        </div>
+                        <div class="endpoint-item">
+                            <span class="method">GET</span>
+                            <span class="path">/api/v1/monster/:id</span>
+                        </div>
+                        <div class="endpoint-item">
+                            <span class="method">POST</span>
+                            <span class="path">/api/v1/battle</span>
+                        </div>
+                        <div class="endpoint-item">
+                            <span class="method">GET</span>
+                            <span class="path">/api/v1/battles</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="api-card">
+                    <h3>Tournament API</h3>
+                    <div class="endpoint-list">
+                        <div class="endpoint-item">
+                            <span class="method">GET</span>
+                            <span class="path">/api/v1/tournaments</span>
+                        </div>
+                        <div class="endpoint-item">
+                            <span class="method">GET</span>
+                            <span class="path">/api/v1/tournament/:id</span>
+                        </div>
+                        <div class="endpoint-item">
+                            <span class="method">POST</span>
+                            <span class="path">/api/v1/tournament/join</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer style="background: var(--marine-medium); padding: 2rem 0; margin-top: 4rem; border-top: 1px solid rgba(255, 123, 37, 0.2);">
+        <div class="container text-center">
+            <div class="logo" style="justify-content: center; margin-bottom: 1rem;">
+                <i class="fas fa-dragon"></i>
+                <span>DRARIUX NETWORK</span>
+            </div>
+            <p class="text-gray">© 2025 Drariux Network. Desplegado en IPFS.</p>
+            <p class="text-gray mt-1">Sección JablixArena - Metadatos de Monstruos</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../js/main.js"></script>
+    <script src="js/monsters.js"></script>
+</body>
+</html>

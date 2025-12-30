@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Altriux Tribal - Drariux Network</title>
+    <meta name="description" content="Construye tu reino tribal en Altriux. Fork mejorado de Renaissance Kingdoms con mecánicas Web3.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="css/altriux.css">
+    
+    <!-- SUI SDK -->
+    <script src="https://unpkg.com/@mysten/sui.js@0.45.1/dist/index.umd.min.js"></script>
+</head>
+<body>
+    <!-- Navegación -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../../" class="logo">
+                <i class="fas fa-dragon"></i>
+                <span>DRARIUX</span>
+            </a>
+            
+            <ul class="nav-menu">
+                <li><a href="../../">Inicio</a></li>
+                <li><a href="../JablixArena/">Jablix Arena</a></li>
+                <li><a href="../../swap/">Swap</a></li>
+                <li><a href="../../marketplace/">Marketplace</a></li>
+            </ul>
+            
+            <button class="btn btn-wallet" id="walletBtn">
+                <i class="fas fa-wallet"></i>
+                <span id="walletText">Conectar Wallet</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Game Container -->
+    <div class="game-container">
+        <!-- Left Sidebar - Resources & Stats -->
+        <div class="game-sidebar">
+            <h3 class="text-orange mb-2">
+                <i class="fas fa-user"></i>
+                <span id="playerName">Tribu Principal</span>
+            </h3>
+            
+            <!-- Player Level -->
+            <div class="resource-bar">
+                <i class="fas fa-star resource-icon"></i>
+                <span class="resource-text">Nivel</span>
+                <span class="resource-value" id="playerLevel">1</span>
+            </div>
+            
+            <div class="resource-bar">
+                <i class="fas fa-bolt resource-icon"></i>
+                <span class="resource-text">Experiencia</span>
+                <span class="resource-value" id="playerExp">0/100</span>
+            </div>
+            
+            <hr style="border-color: rgba(255, 123, 37, 0.2); margin: 1rem 0;">
+            
+            <h4 class="text-orange mb-2">
+                <i class="fas fa-coins"></i>
+                Recursos
+            </h4>
+            
+            <!-- Resources -->
+            <div class="resource-bar">
+                <i class="fas fa-tree resource-icon"></i>
+                <span class="resource-text">Madera</span>
+                <span class="resource-value" id="woodAmount">50</span>
+            </div>
+            
+            <div class="resource-bar">
+                <i class="fas fa-mountain resource-icon"></i>
+                <span class="resource-text">Piedra</span>
+                <span class="resource-value" id="stoneAmount">30</span>
+            </div>
+            
+            <div class="resource-bar">
+                <i class="fas fa-apple-alt resource-icon"></i>
+                <span class="resource-text">Comida</span>
+                <span class="resource-value" id="foodAmount">100</span>
+            </div>
+            
+            <div class="resource-bar">
+                <i class="fas fa-coins resource-icon" style="background: linear-gradient(135deg, #ffd700, #ffed4e);"></i>
+                <span class="resource-text">Oro</span>
+                <span class="resource-value" id="goldAmount">20</span>
+            </div>
+            
+            <hr style="border-color: rgba(255, 123, 37, 0.2); margin: 1rem 0;">
+            
+            <!-- Altriux Time -->
+            <div class="altriux-time-display">
+                <h4 class="text-orange mb-2">
+                    <i class="fas fa-clock"></i>
+                    Tiempo Altriux
+                </h4>
+                <div class="time-display">
+                    <span id="altriuxTime">Cargando...</span>
+                </div>
+                <div class="time-info text-gray mt-1">
+                    <small>1h real = 2h Altriux</small>
+                </div>
+            </div>
+            
+            <hr style="border-color: rgba(255, 123, 37, 0.2); margin: 1rem 0;">
+            
+            <h4 class="text-orange mb-2">
+                <i class="fas fa-dragon"></i>
+                DRARIUX
+            </h4>
+            
+            <div class="resource-bar" style="background: rgba(255, 123, 37, 0.1); border: 1px solid rgba(255, 123, 37, 0.3);">
+                <i class="fas fa-gem resource-icon" style="background: linear-gradient(135deg, #ff7b25, #ff9a52);"></i>
+                <span class="resource-text">DRARIUXCOIN</span>
+                <span class="resource-value" id="drariuxAmount">100</span>
+            </div>
+            
+            <button class="btn btn-primary mt-2 w-100" id="buyDrariuxBtn">
+                <i class="fas fa-plus"></i>
+                Comprar DRARIUX
+            </button>
+        </div>
+
+        <!-- Main Game Area -->
+        <div class="game-main">
+            <div class="game-header">
+                <h1 class="text-orange">
+                    <i class="fas fa-castle"></i>
+                    ALTRIUX TRIBAL
+                </h1>
+                
+                <div class="game-actions">
+                    <button class="btn btn-secondary" id="mapBtn">
+                        <i class="fas fa-map"></i>
+                        Mapa
+                    </button>
+                    
+                    <button class="btn btn-secondary" id="inventoryBtn">
+                        <i class="fas fa-backpack"></i>
+                        Inventario
+                    </button>
+                    
+                    <button class="btn btn-secondary" id="marketBtn">
+                        <i class="fas fa-store"></i>
+                        Mercado
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Game View -->
+            <div class="game-view" id="gameView">
+                <!-- Village View (Default) -->
+                <div class="village-view" id="villageView">
+                    <div class="village-header">
+                        <h2 class="text-orange">Tu Aldea Tribal</h2>
+                        <p>Gestiona tus construcciones y recursos</p>
+                    </div>
+                    
+                    <!-- Buildings Grid -->
+                    <div class="buildings-grid" id="buildingsGrid">
+                        <!-- Buildings will be populated by JavaScript -->
+                    </div>
+                    
+                    <!-- Action Buttons -->
+                    <div class="village-actions">
+                        <button class="btn btn-primary" id="gatherBtn">
+                            <i class="fas fa-hands"></i>
+                            Recolectar Recursos
+                        </button>
+                        
+                        <button class="btn btn-secondary" id="buildBtn">
+                            <i class="fas fa-hammer"></i>
+                            Construir
+                        </button>
+                        
+                        <button class="btn btn-secondary" id="trainBtn">
+                            <i class="fas fa-user-plus"></i>
+                            Entrenar Tropas
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Map View -->
+                <div class="map-view hidden" id="mapView">
+                    <div class="map-header">
+                        <h2 class="text-orange">Mapa del Mundo</h2>
+                        <p>Explora territorios y conquista nuevas tierras</p>
+                    </div>
+                    
+                    <div class="map-container">
+                        <div class="map-grid" id="mapGrid">
+                            <!-- Map tiles will be populated by JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <div class="map-actions">
+                        <button class="btn btn-primary" id="exploreBtn">
+                            <i class="fas fa-compass"></i>
+                            Explorar
+                        </button>
+                        
+                        <button class="btn btn-secondary" id="attackBtn">
+                            <i class="fas fa-sword"></i>
+                            Atacar
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Inventory View -->
+                <div class="inventory-view hidden" id="inventoryView">
+                    <div class="inventory-header">
+                        <h2 class="text-orange">Inventario</h2>
+                        <p>Tus objetos y recursos especiales</p>
+                    </div>
+                    
+                    <div class="inventory-grid" id="inventoryGrid">
+                        <!-- Inventory items will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <!-- Market View -->
+                <div class="market-view hidden" id="marketView">
+                    <div class="market-header">
+                        <h2 class="text-orange">Mercado Tribal</h2>
+                        <p>Compra y vende recursos con otros jugadores</p>
+                    </div>
+                    
+                    <div class="market-tabs">
+                        <button class="btn btn-primary active" data-tab="buy">Comprar</button>
+                        <button class="btn btn-secondary" data-tab="sell">Vender</button>
+                        <button class="btn btn-secondary" data-tab="my-orders">Mis Ordenes</button>
+                    </div>
+                    
+                    <div class="market-content" id="marketContent">
+                        <!-- Market items will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel - Actions & Events -->
+        <div class="game-panel">
+            <h3 class="text-orange mb-2">
+                <i class="fas fa-clock"></i>
+                Acciones
+            </h3>
+            
+            <div class="actions-list" id="actionsList">
+                <div class="action-item">
+                    <div class="action-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="action-info">
+                        <div class="action-name">Bienvenido a Altriux</div>
+                        <div class="action-desc">Comienza construyendo tu aldea</div>
+                    </div>
+                </div>
+            </div>
+            
+            <hr style="border-color: rgba(255, 123, 37, 0.2); margin: 1rem 0;">
+            
+            <h3 class="text-orange mb-2">
+                <i class="fas fa-scroll"></i>
+                Eventos
+            </h3>
+            
+            <div class="events-list" id="eventsList">
+                <div class="event-item">
+                    <div class="event-time">Ahora</div>
+                    <div class="event-text">Tu aventura en Altriux comienza...</div>
+                </div>
+            </div>
+            
+            <hr style="border-color: rgba(255, 123, 37, 0.2); margin: 1rem 0;">
+            
+            <h3 class="text-orange mb-2">
+                <i class="fas fa-users"></i>
+                Clan
+            </h3>
+            
+            <div class="clan-info">
+                <div class="clan-status">
+                    <i class="fas fa-info-circle"></i>
+                    <span>No perteneces a ningún clan</span>
+                </div>
+                
+                <button class="btn btn-secondary w-100 mt-1" id="joinClanBtn">
+                    <i class="fas fa-users"></i>
+                    Unirse a Clan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- Build Modal -->
+    <div class="modal" id="buildModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Construir Edificio</h3>
+                <button class="close-btn" id="closeBuildModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="buildings-list" id="buildingsList">
+                <!-- Available buildings will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Troop Training Modal -->
+    <div class="modal" id="trainModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Entrenar Tropas</h3>
+                <button class="close-btn" id="closeTrainModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="troops-list" id="troopsList">
+                <!-- Available troops will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Buy Drariux Modal -->
+    <div class="modal" id="buyDrariuxModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Comprar DRARIUXCOIN</h3>
+                <button class="close-btn" id="closeBuyDrariuxModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="buy-drariux-content">
+                <p class="text-gray mb-2">Compra DRARIUXCOIN para mejorar tu aldea</p>
+                
+                <div class="exchange-rate mb-2">
+                    <strong>1 DRARIUX = $0.05</strong>
+                </div>
+                
+                <div class="form-group">
+                    <label>Cantidad de DRARIUX:</label>
+                    <input type="number" id="drariuxAmountInput" class="form-input" placeholder="100" min="1">
+                </div>
+                
+                <div class="form-group">
+                    <label>Costo Total:</label>
+                    <div class="cost-display" id="totalCost">$0.00</div>
+                </div>
+                
+                <button class="btn btn-primary w-100" id="confirmBuyDrariux">
+                    <i class="fas fa-shopping-cart"></i>
+                    Comprar con SUI
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../../js/main.js"></script>
+    <script src="js/altriux.js"></script>
+</body>
+</html>

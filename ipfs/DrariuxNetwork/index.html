@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DrariuxNetwork - Metadatos de Red</title>
+    <meta name="description" content="Metadatos y configuración de red para Drariux Network">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/ipfs.css">
+</head>
+<body>
+    <!-- Navegación -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../" class="logo">
+                <i class="fas fa-dragon"></i>
+                <span>DRARIUX</span>
+            </a>
+            
+            <ul class="nav-menu">
+                <li><a href="../">Inicio</a></li>
+                <li><a href="../JablixArena/">Jablix Arena</a></li>
+                <li><a href="../AltriuxTribal/">Altriux Tribal</a></li>
+                <li><a href="../swap/">Swap</a></li>
+                <li><a href="../marketplace/">Marketplace</a></li>
+            </ul>
+            
+            <button class="btn btn-wallet" id="walletBtn">
+                <i class="fas fa-wallet"></i>
+                <span id="walletText">Conectar Wallet</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="ipfs-container">
+        <!-- Header -->
+        <div class="ipfs-header">
+            <h1 class="text-orange">
+                <i class="fas fa-network-wired"></i>
+                DRARIUXNETWORK
+            </h1>
+            <p>Metadatos y configuración de red para el ecosistema Drariux</p>
+        </div>
+
+        <!-- Network Configuration -->
+        <div class="config-section">
+            <h2 class="text-orange mb-2">
+                <i class="fas fa-cog"></i>
+                Configuración de Red
+            </h2>
+            
+            <div class="config-grid">
+                <div class="config-card">
+                    <h3>Blockchain</h3>
+                    <div class="config-item">
+                        <span class="label">Chain:</span>
+                        <span class="value">SUI Mainnet</span>
+                    </div>
+                    <div class="config-item">
+                        <span class="label">RPC URL:</span>
+                        <span class="value">https://fullnode.mainnet.sui.io</span>
+                    </div>
+                    <div class="config-item">
+                        <span class="label">Explorer:</span>
+                        <span class="value">https://suivision.xyz</span>
+                    </div>
+                </div>
+                
+                <div class="config-card">
+                    <h3>Token Principal</h3>
+                    <div class="config-item">
+                        <span class="label">Nombre:</span>
+                        <span class="value">DRARIUXCOIN</span>
+                    </div>
+                    <div class="config-item">
+                        <span class="label">Símbolo:</span>
+                        <span class="value">DRC</span>
+                    </div>
+                    <div class="config-item">
+                        <span class="label">Decimales:</span>
+                        <span class="value">9</span>
+                    </div>
+                    <div class="config-item">
+                        <span class="label">Contrato:</span>
+                        <code class="value contract">0xe9f2a94efddc4f29cc343b9ba36884f974d5a7cb1b724515b6741cab9b99e4b6::DrariuxCoin::DRARIUXCOIN</code>
+                    </div>
+                </div>
+                
+                <div class="config-card">
+                    <h3>IPFS Configuration</h3>
+                    <div class="config-item">
+                        <span class="label">Gateway:</span>
+                        <span class="value">ipfs.drariux.network</span>
+                    </div>
+                    <div class="config-item">
+                        <span class="label">Protocol:</span>
+                        <span class="value">HTTPS/IPFS</span>
+                    </div>
+                    <div class="config-item">
+                        <span class="label">Pinning:</span>
+                        <span class="value">Automated</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Network Statistics -->
+        <div class="stats-section">
+            <h2 class="text-orange mb-2">
+                <i class="fas fa-chart-bar"></i>
+                Estadísticas de Red
+            </h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="activeWallets">Cargando...</div>
+                        <div class="stat-label">Wallets Activas</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-exchange-alt"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="totalTransactions">Cargando...</div>
+                        <div class="stat-label">Transacciones Totales</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-cube"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="totalBlocks">Cargando...</div>
+                        <div class="stat-label">Bloques Procesados</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="uptime">Cargando...</div>
+                        <div class="stat-label">Tiempo Activo</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Smart Contracts -->
+        <div class="contracts-section">
+            <h2 class="text-orange mb-2">
+                <i class="fas fa-file-contract"></i>
+                Smart Contracts
+            </h2>
+            
+            <div class="contracts-grid">
+                <div class="contract-card">
+                    <h3>DRARIUXCOIN</h3>
+                    <div class="contract-address">
+                        <code>0xe9f2a94efddc4f29cc343b9ba36884f974d5a7cb1b724515b6741cab9b99e4b6</code>
+                        <button class="copy-btn" onclick="copyToClipboard('0xe9f2a94efddc4f29cc343b9ba36884f974d5a7cb1b724515b6741cab9b99e4b6')">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <div class="contract-type">Coin</div>
+                </div>
+                
+                <div class="contract-card">
+                    <h3>Marketplace NFT</h3>
+                    <div class="contract-address">
+                        <code>TBD - Próximamente</code>
+                    </div>
+                    <div class="contract-type">NFT Marketplace</div>
+                </div>
+                
+                <div class="contract-card">
+                    <h3>Altriux Lands</h3>
+                    <div class="contract-address">
+                        <code>TBD - Próximamente</code>
+                    </div>
+                    <div class="contract-type">NFT Collection</div>
+                </div>
+                
+                <div class="contract-card">
+                    <h3>Jablix Monsters</h3>
+                    <div class="contract-address">
+                        <code>TBD - Próximamente</code>
+                    </div>
+                    <div class="contract-type">NFT Collection</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- IPFS Metadata -->
+        <div class="metadata-section">
+            <h2 class="text-orange mb-2">
+                <i class="fas fa-database"></i>
+                Metadatos IPFS
+            </h2>
+            
+            <div class="metadata-grid">
+                <div class="metadata-card">
+                    <h3>Game Config</h3>
+                    <div class="metadata-hash">
+                        <code>QmGameConfigHash123456789</code>
+                        <button class="copy-btn" onclick="copyToClipboard('QmGameConfigHash123456789')">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <div class="metadata-size">2.3 KB</div>
+                    <div class="metadata-type">JSON</div>
+                </div>
+                
+                <div class="metadata-card">
+                    <h3>NFT Metadata</h3>
+                    <div class="metadata-hash">
+                        <code>QmNFTMetadataHash987654321</code>
+                        <button class="copy-btn" onclick="copyToClipboard('QmNFTMetadataHash987654321')">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <div class="metadata-size">15.7 KB</div>
+                    <div class="metadata-type">JSON</div>
+                </div>
+                
+                <div class="metadata-card">
+                    <h3>Token Metadata</h3>
+                    <div class="metadata-hash">
+                        <code>QmTokenMetadataHash456789123</code>
+                        <button class="copy-btn" onclick="copyToClipboard('QmTokenMetadataHash456789123')">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <div class="metadata-size">1.1 KB</div>
+                    <div class="metadata-type">JSON</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- API Endpoints -->
+        <div class="api-section">
+            <h2 class="text-orange mb-2">
+                <i class="fas fa-code"></i>
+                API Endpoints
+            </h2>
+            
+            <div class="api-grid">
+                <div class="api-card">
+                    <h3>RPC Endpoints</h3>
+                    <div class="endpoint-list">
+                        <div class="endpoint-item">
+                            <span class="method">GET</span>
+                            <span class="path">/api/v1/balance</span>
+                        </div>
+                        <div class="endpoint-item">
+                            <span class="method">POST</span>
+                            <span class="path">/api/v1/transaction</span>
+                        </div>
+                        <div class="endpoint-item">
+                            <span class="method">GET</span>
+                            <span class="path">/api/v1/nft/:id</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="api-card">
+                    <h3>IPFS Gateways</h3>
+                    <div class="gateway-list">
+                        <div class="gateway-item">
+                            <span class="type">Primary:</span>
+                            <span class="url">https://ipfs.drariux.network</span>
+                        </div>
+                        <div class="gateway-item">
+                            <span class="type">Backup:</span>
+                            <span class="url">https://gateway.pinata.cloud</span>
+                        </div>
+                        <div class="gateway-item">
+                            <span class="type">Local:</span>
+                            <span class="url">http://localhost:8080</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer style="background: var(--marine-medium); padding: 2rem 0; margin-top: 4rem; border-top: 1px solid rgba(255, 123, 37, 0.2);">
+        <div class="container text-center">
+            <div class="logo" style="justify-content: center; margin-bottom: 1rem;">
+                <i class="fas fa-dragon"></i>
+                <span>DRARIUX NETWORK</span>
+            </div>
+            <p class="text-gray">© 2025 Drariux Network. Desplegado en IPFS.</p>
+            <p class="text-gray mt-1">Sección DrariuxNetwork - Metadatos de Red</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../js/main.js"></script>
+    <script src="js/network.js"></script>
+</body>
+</html>

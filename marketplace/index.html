@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drariux Marketplace - NFT Gaming Marketplace</title>
+    <meta name="description" content="Compra, vende y tradea NFTs del ecosistema Drariux. Tierras de Altriux, monstruos de Jablix Arena y más.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="css/marketplace.css">
+    
+    <!-- SUI SDK -->
+    <script src="https://unpkg.com/@mysten/sui.js@0.45.1/dist/index.umd.min.js"></script>
+</head>
+<body>
+    <!-- Navegación -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../" class="logo">
+                <i class="fas fa-dragon"></i>
+                <span>DRARIUX</span>
+            </a>
+            
+            <ul class="nav-menu">
+                <li><a href="../">Inicio</a></li>
+                <li><a href="../games/AltriuxTribal/">Altriux Tribal</a></li>
+                <li><a href="../games/JablixArena/">Jablix Arena</a></li>
+                <li><a href="../swap/">Swap</a></li>
+            </ul>
+            
+            <button class="btn btn-wallet" id="walletBtn">
+                <i class="fas fa-wallet"></i>
+                <span id="walletText">Conectar Wallet</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="marketplace-container">
+        <!-- Header -->
+        <div class="marketplace-header">
+            <h1 class="text-orange">
+                <i class="fas fa-store"></i>
+                DRARIUX MARKETPLACE
+            </h1>
+            <p>El mercado oficial de NFTs del ecosistema Drariux</p>
+        </div>
+
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="stat-icon">
+                    <i class="fas fa-cubes"></i>
+                </div>
+                <div class="stat-info">
+                    <div class="stat-value" id="totalVolume">$125,450</div>
+                    <div class="stat-label">Volumen Total</div>
+                </div>
+            </div>
+            
+            <div class="stat-item">
+                <div class="stat-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="stat-info">
+                    <div class="stat-value" id="floorPrice">2.5 DRARIUX</div>
+                    <div class="stat-label">Precio Mínimo</div>
+                </div>
+            </div>
+            
+            <div class="stat-item">
+                <div class="stat-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-info">
+                    <div class="stat-value" id="totalOwners">1,247</div>
+                    <div class="stat-label">Propietarios</div>
+                </div>
+            </div>
+            
+            <div class="stat-item">
+                <div class="stat-icon">
+                    <i class="fas fa-fire"></i>
+                </div>
+                <div class="stat-info">
+                    <div class="stat-value" id="totalItems">8,934</div>
+                    <div class="stat-label">Items Totales</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filters and Search -->
+        <div class="marketplace-controls">
+            <div class="search-filters">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Buscar NFTs...">
+                </div>
+                
+                <div class="filter-dropdown">
+                    <select id="categoryFilter">
+                        <option value="all">Todas las Categorías</option>
+                        <option value="land">Tierras (Altriux)</option>
+                        <option value="monster">Monstruos (Jablix)</option>
+                        <option value="artifact">Artefactos</option>
+                        <option value="equipment">Equipamiento</option>
+                    </select>
+                </div>
+                
+                <div class="filter-dropdown">
+                    <select id="priceFilter">
+                        <option value="all">Todos los Precios</option>
+                        <option value="0-5">0 - 5 DRARIUX</option>
+                        <option value="5-10">5 - 10 DRARIUX</option>
+                        <option value="10-50">10 - 50 DRARIUX</option>
+                        <option value="50+">50+ DRARIUX</option>
+                    </select>
+                </div>
+                
+                <div class="filter-dropdown">
+                    <select id="sortFilter">
+                        <option value="recent">Más Recientes</option>
+                        <option value="price-low">Precio: Bajo a Alto</option>
+                        <option value="price-high">Precio: Alto a Bajo</option>
+                        <option value="rarity">Mayor Rareza</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="marketplace-actions">
+                <button class="btn btn-primary" id="createListingBtn">
+                    <i class="fas fa-plus"></i>
+                    Crear Listado
+                </button>
+                
+                <button class="btn btn-secondary" id="myNFTsBtn">
+                    <i class="fas fa-user"></i>
+                    Mis NFTs
+                </button>
+            </div>
+        </div>
+
+        <!-- NFT Grid -->
+        <div class="nft-grid" id="nftGrid">
+            <!-- NFTs will be populated by JavaScript -->
+        </div>
+
+        <!-- Load More -->
+        <div class="load-more-container">
+            <button class="btn btn-secondary" id="loadMoreBtn">
+                <i class="fas fa-plus"></i>
+                Cargar Más
+            </button>
+        </div>
+    </div>
+
+    <!-- NFT Detail Modal -->
+    <div class="modal" id="nftDetailModal">
+        <div class="modal-content" style="max-width: 800px;">
+            <div class="modal-header">
+                <h3 class="modal-title" id="nftModalTitle">Detalles del NFT</h3>
+                <button class="close-btn" id="closeNFTModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="nft-detail-content" id="nftDetailContent">
+                <!-- Content populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Listing Modal -->
+    <div class="modal" id="createListingModal">
+        <div class="modal-content" style="max-width: 500px;">
+            <div class="modal-header">
+                <h3 class="modal-title">Crear Nuevo Listado</h3>
+                <button class="close-btn" id="closeCreateModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="create-listing-form">
+                <div class="form-group">
+                    <label>Seleccionar NFT:</label>
+                    <select id="nftSelect" class="form-input">
+                        <option value="">Selecciona un NFT de tu inventario</option>
+                        <!-- Options populated by JavaScript -->
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Precio (DRARIUX):</label>
+                    <input type="number" id="listingPrice" class="form-input" placeholder="10" min="0.1" step="0.1">
+                </div>
+                
+                <div class="form-group">
+                    <label>Tipo de Venta:</label>
+                    <select id="saleType" class="form-input">
+                        <option value="fixed">Precio Fijo</option>
+                        <option value="auction">Subasta</option>
+                    </select>
+                </div>
+                
+                <div class="form-group" id="auctionDurationGroup" style="display: none;">
+                    <label>Duración de Subasta (días):</label>
+                    <select id="auctionDuration" class="form-input">
+                        <option value="1">1 día</option>
+                        <option value="3">3 días</option>
+                        <option value="7">7 días</option>
+                        <option value="14">14 días</option>
+                    </select>
+                </div>
+                
+                <div class="form-actions">
+                    <button class="btn btn-secondary" id="cancelCreateBtn">Cancelar</button>
+                    <button class="btn btn-primary" id="confirmCreateBtn">
+                        <i class="fas fa-check"></i>
+                        Crear Listado
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer style="background: var(--marine-medium); padding: 2rem 0; margin-top: 4rem; border-top: 1px solid rgba(255, 123, 37, 0.2);">
+        <div class="container text-center">
+            <div class="logo" style="justify-content: center; margin-bottom: 1rem;">
+                <i class="fas fa-dragon"></i>
+                <span>DRARIUX NETWORK</span>
+            </div>
+            <p class="text-gray">© 2025 Drariux Network. Todos los derechos reservados.</p>
+            <p class="text-gray mt-1">Marketplace NFT en SUI Blockchain</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../js/main.js"></script>
+    <script src="js/marketplace.js"></script>
+</body>
+</html>

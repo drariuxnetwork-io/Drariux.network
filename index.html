@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drariux Network - Ecosistema Web3 Gaming</title>
+    <meta name="description" content="Ecosistema de juegos P2E en SUI Blockchain - Altriux Tribal, Jablix Arena y más">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- SUI SDK -->
+    <script src="https://unpkg.com/@mysten/sui.js@0.45.1/dist/index.umd.min.js"></script>
+</head>
+<body>
+    <!-- Navegación -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-dragon"></i>
+                <span>DRARIUX</span>
+            </a>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home">Inicio</a></li>
+                <li><a href="games/AltriuxTribal/">Altriux Tribal</a></li>
+                <li><a href="games/JablixArena/">Jablix Arena</a></li>
+                <li><a href="swap/">Swap</a></li>
+                <li><a href="marketplace/">Marketplace</a></li>
+            </ul>
+            
+            <button class="btn btn-wallet" id="walletBtn">
+                <i class="fas fa-wallet"></i>
+                <span id="walletText">Conectar Wallet</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>DRARIUX ECOSYSTEM</h1>
+                <p>El futuro del gaming Web3 en SUI Blockchain. Juega, gana y construye tu legado en los reinos de Altriux.</p>
+                
+                <div class="mt-3">
+                    <a href="games/AltriuxTribal/" class="btn btn-primary">
+                        <i class="fas fa-play"></i>
+                        Jugar Altriux Tribal
+                    </a>
+                    <a href="games/JablixArena/" class="btn btn-secondary ml-2">
+                        <i class="fas fa-bolt"></i>
+                        Jablix Arena
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wallet Status -->
+    <div class="container">
+        <div class="wallet-status" id="walletStatus">
+            <i class="fas fa-circle" style="color: #dc3545;"></i>
+            <span>Wallet desconectada</span>
+        </div>
+    </div>
+
+    <!-- Stats Generales -->
+    <section class="section">
+        <div class="container">
+            <h2 class="text-center mb-3">Estadísticas del Ecosistema</h2>
+            
+            <div class="grid grid-4">
+                <div class="card text-center">
+                    <div class="card-header">
+                        <i class="fas fa-coins text-orange" style="font-size: 2rem;"></i>
+                    </div>
+                    <h3 class="card-title">DRARIUXCOIN</h3>
+                    <p class="text-gray">Token principal del ecosistema</p>
+                    <div class="mt-2">
+                        <strong class="text-orange" id="drariuxPrice">$0.00</strong>
+                    </div>
+                </div>
+                
+                <div class="card text-center">
+                    <div class="card-header">
+                        <i class="fas fa-users text-orange" style="font-size: 2rem;"></i>
+                    </div>
+                    <h3 class="card-title">Jugadores</h3>
+                    <p class="text-gray">Activos en el ecosistema</p>
+                    <div class="mt-2">
+                        <strong class="text-orange">1,247</strong>
+                    </div>
+                </div>
+                
+                <div class="card text-center">
+                    <div class="card-header">
+                        <i class="fas fa-trophy text-orange" style="font-size: 2rem;"></i>
+                    </div>
+                    <h3 class="card-title">Torneos</h3>
+                    <p class="text-gray">Competiciones activas</p>
+                    <div class="mt-2">
+                        <strong class="text-orange">23</strong>
+                    </div>
+                </div>
+                
+                <div class="card text-center">
+                    <div class="card-header">
+                        <i class="fas fa-chart-line text-orange" style="font-size: 2rem;"></i>
+                    </div>
+                    <h3 class="card-title">Volumen</h3>
+                    <p class="text-gray">24h trading</p>
+                    <div class="mt-2">
+                        <strong class="text-orange">$45.2K</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Juegos -->
+    <section class="section">
+        <div class="container">
+            <h2 class="text-center mb-3">Nuestros Juegos</h2>
+            
+            <div class="grid grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-castle text-orange" style="font-size: 2.5rem;"></i>
+                        <h3 class="card-title">Altriux Tribal</h3>
+                    </div>
+                    <p>Construye tu reino, gestiona tus recursos y conquista territorios. Un fork mejorado de Renaissance Kingdoms con mecánicas Web3.</p>
+                    <div class="mt-2">
+                        <div class="resource-bar">
+                            <span class="resource-text">Tierras NFT</span>
+                            <span class="resource-value">Próximamente</span>
+                        </div>
+                        <div class="resource-bar">
+                            <span class="resource-text">Token</span>
+                            <span class="resource-value">DRARIUXCOIN</span>
+                        </div>
+                    </div>
+                    <a href="games/AltriuxTribal/" class="btn btn-primary mt-2">
+                        <i class="fas fa-play"></i>
+                        Jugar Ahora
+                    </a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-fire text-orange" style="font-size: 2.5rem;"></i>
+                        <h3 class="card-title">Jablix Arena</h3>
+                    </div>
+                    <p>Combates PvP con monstruos NFT. Similar a Axie Infinity pero en el ecosistema SUI con mecánicas únicas de batalla.</p>
+                    <div class="mt-2">
+                        <div class="resource-bar">
+                            <span class="resource-text">Monstruos NFT</span>
+                            <span class="resource-value">En desarrollo</span>
+                        </div>
+                        <div class="resource-bar">
+                            <span class="resource-text">Modo</span>
+                            <span class="resource-value">PvP / PvE</span>
+                        </div>
+                    </div>
+                    <a href="games/JablixArena/" class="btn btn-secondary mt-2">
+                        <i class="fas fa-info-circle"></i>
+                        Próximamente
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background: var(--marine-medium); padding: 2rem 0; margin-top: 4rem; border-top: 1px solid rgba(255, 123, 37, 0.2);">
+        <div class="container text-center">
+            <div class="logo" style="justify-content: center; margin-bottom: 1rem;">
+                <i class="fas fa-dragon"></i>
+                <span>DRARIUX NETWORK</span>
+            </div>
+            <p class="text-gray">© 2025 Drariux Network. Todos los derechos reservados.</p>
+            <p class="text-gray mt-1">Ecosistema de gaming Web3 en SUI Blockchain</p>
+        </div>
+    </footer>
+
+    <!-- Modal de Conexión Wallet -->
+    <div class="modal" id="walletModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Conectar Wallet</h3>
+                <button class="close-btn" id="closeWalletModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="mt-2">
+                <p class="text-gray mb-2">Selecciona tu wallet preferida:</p>
+                
+                <div class="grid grid-1 gap-2">
+                    <button class="btn btn-secondary" id="connectSlush">
+                        <i class="fas fa-wallet"></i>
+                        Slush Wallet
+                    </button>
+                    
+                    <button class="btn btn-secondary" id="connectMartian">
+                        <i class="fas fa-rocket"></i>
+                        Martian Wallet
+                    </button>
+                    
+                    <button class="btn btn-secondary" id="connectSuiet">
+                        <i class="fas fa-cube"></i>
+                        Suiet Wallet
+                    </button>
+                </div>
+                
+                <div class="mt-2 text-center">
+                    <p class="text-gray" style="font-size: 0.9rem;">
+                        <i class="fas fa-info-circle"></i>
+                        Asegúrate de tener SUI instalado en tu navegador
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+</body>
+</html>

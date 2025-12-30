@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jablix Arena - Drariux Network</title>
+    <meta name="description" content="Combates PvP con monstruos NFT en Jablix Arena. Similar a Axie Infinity en SUI Blockchain.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="css/jablix.css">
+    
+    <!-- SUI SDK -->
+    <script src="https://unpkg.com/@mysten/sui.js@0.45.1/dist/index.umd.min.js"></script>
+</head>
+<body>
+    <!-- Navegación -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../../" class="logo">
+                <i class="fas fa-dragon"></i>
+                <span>DRARIUX</span>
+            </a>
+            
+            <ul class="nav-menu">
+                <li><a href="../../">Inicio</a></li>
+                <li><a href="../AltriuxTribal/">Altriux Tribal</a></li>
+                <li><a href="../../swap/">Swap</a></li>
+                <li><a href="../../marketplace/">Marketplace</a></li>
+            </ul>
+            
+            <button class="btn btn-wallet" id="walletBtn">
+                <i class="fas fa-wallet"></i>
+                <span id="walletText">Conectar Wallet</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="jablix-container">
+        <!-- Header -->
+        <div class="jablix-header">
+            <h1 class="text-orange">
+                <i class="fas fa-fire"></i>
+                JABLIX ARENA
+            </h1>
+            <p>Combates épicos con monstruos NFT - Similar a Axie Infinity</p>
+            <div class="jablix-status">
+                <span class="status-badge beta">BETA</span>
+                <span class="status-text">Próximamente disponible</span>
+            </div>
+        </div>
+
+        <!-- Game Modes -->
+        <div class="game-modes">
+            <div class="mode-card active" data-mode="adventure">
+                <div class="mode-icon">
+                    <i class="fas fa-map"></i>
+                </div>
+                <h3>Aventura</h3>
+                <p>Explora el mundo y enfrenta monstruos salvajes</p>
+                <div class="mode-status available">Disponible</div>
+            </div>
+            
+            <div class="mode-card" data-mode="arena">
+                <div class="mode-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <h3>Arena PvP</h3>
+                <p>Desafía a otros jugadores en combates épicos</p>
+                <div class="mode-status coming-soon">Próximamente</div>
+            </div>
+            
+            <div class="mode-card" data-mode="tournament">
+                <div class="mode-icon">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <h3>Torneos</h3>
+                <p>Compite en torneos con grandes premios</p>
+                <div class="mode-status coming-soon">Próximamente</div>
+            </div>
+            
+            <div class="mode-card" data-mode="breeding">
+                <div class="mode-icon">
+                    <i class="fas fa-dna"></i>
+                </div>
+                <h3>Crianza</h3>
+                <p>Crea nuevos monstruos con genes únicos</p>
+                <div class="mode-status coming-soon">Próximamente</div>
+            </div>
+        </div>
+
+        <!-- Main Game Area -->
+        <div class="game-area">
+            <!-- Left Panel - Monsters -->
+            <div class="monsters-panel">
+                <h3 class="text-orange mb-2">
+                    <i class="fas fa-dragon"></i>
+                    Tus Monstruos
+                </h3>
+                
+                <div class="monsters-list" id="monstersList">
+                    <!-- Monsters populated by JavaScript -->
+                </div>
+                
+                <button class="btn btn-secondary w-100 mt-2" id="getStarterBtn">
+                    <i class="fas fa-gift"></i>
+                    Obtener Monstruo Inicial
+                </button>
+            </div>
+
+            <!-- Center Panel - Battle Arena -->
+            <div class="battle-arena">
+                <div class="arena-header">
+                    <h2 class="text-orange">Campo de Batalla</h2>
+                    <div class="battle-controls">
+                        <button class="btn btn-primary" id="findBattleBtn">
+                            <i class="fas fa-search"></i>
+                            Buscar Batalla
+                        </button>
+                        
+                        <button class="btn btn-secondary" id="autoBattleBtn">
+                            <i class="fas fa-play"></i>
+                            Auto
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="battle-field" id="battleField">
+                    <div class="battle-placeholder">
+                        <i class="fas fa-swords"></i>
+                        <h3>Selecciona tus monstruos para comenzar</h3>
+                        <p>Elige hasta 3 monstruos para formar tu equipo</p>
+                    </div>
+                </div>
+                
+                <div class="battle-log" id="battleLog" style="display: none;">
+                    <h4>Registro de Batalla</h4>
+                    <div class="log-content" id="logContent">
+                        <!-- Battle log populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel - Game Info -->
+            <div class="game-info-panel">
+                <h3 class="text-orange mb-2">
+                    <i class="fas fa-chart-bar"></i>
+                    Estadísticas
+                </h3>
+                
+                <div class="stats-section">
+                    <div class="stat-item">
+                        <span class="stat-label">Nivel del Jugador:</span>
+                        <span class="stat-value" id="playerLevel">1</span>
+                    </div>
+                    
+                    <div class="stat-item">
+                        <span class="stat-label">Victorias:</span>
+                        <span class="stat-value" id="wins">0</span>
+                    </div>
+                    
+                    <div class="stat-item">
+                        <span class="stat-label">Derrotas:</span>
+                        <span class="stat-value" id="losses">0</span>
+                    </div>
+                    
+                    <div class="stat-item">
+                        <span class="stat-label">DRARIUX Ganados:</span>
+                        <span class="stat-value" id="drariuxEarned">0</span>
+                    </div>
+                </div>
+                
+                <hr style="border-color: rgba(255, 123, 37, 0.2); margin: 1rem 0;">
+                
+                <h4 class="text-orange mb-2">
+                    <i class="fas fa-trophy"></i>
+                    Ranking
+                </h4>
+                
+                <div class="ranking-list" id="rankingList">
+                    <div class="ranking-item">
+                        <span class="rank">1</span>
+                        <span class="player">Tú</span>
+                        <span class="score">1,250 pts</span>
+                    </div>
+                    <div class="ranking-item">
+                        <span class="rank">2</span>
+                        <span class="player">DragonMaster</span>
+                        <span class="score">980 pts</span>
+                    </div>
+                    <div class="ranking-item">
+                        <span class="rank">3</span>
+                        <span class="player">BeastSlayer</span>
+                        <span class="score">850 pts</span>
+                    </div>
+                </div>
+                
+                <hr style="border-color: rgba(255, 123, 37, 0.2); margin: 1rem 0;">
+                
+                <h4 class="text-orange mb-2">
+                    <i class="fas fa-calendar-alt"></i>
+                    Eventos
+                </h4>
+                
+                <div class="events-list">
+                    <div class="event-item">
+                        <div class="event-name">Torneo Semanal</div>
+                        <div class="event-time">Comienza en 2 días</div>
+                        <div class="event-prize">Premio: 1000 DRARIUX</div>
+                    </div>
+                    
+                    <div class="event-item">
+                        <div class="event-name">Evento de Crianza</div>
+                        <div class="event-time">Activo ahora</div>
+                        <div class="event-prize">Descuento 50% en crianza</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Monster Detail Modal -->
+        <div class="modal" id="monsterModal">
+            <div class="modal-content" style="max-width: 600px;">
+                <div class="modal-header">
+                    <h3 class="modal-title" id="monsterModalTitle">Detalles del Monstruo</h3>
+                    <button class="close-btn" id="closeMonsterModal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="monster-detail-content" id="monsterDetailContent">
+                    <!-- Content populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Battle Result Modal -->
+        <div class="modal" id="battleResultModal">
+            <div class="modal-content" style="max-width: 400px;">
+                <div class="modal-header">
+                    <h3 class="modal-title" id="battleResultTitle">Resultado de la Batalla</h3>
+                    <button class="close-btn" id="closeBattleModal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="battle-result-content" id="battleResultContent">
+                    <!-- Content populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer style="background: var(--marine-medium); padding: 2rem 0; margin-top: 4rem; border-top: 1px solid rgba(255, 123, 37, 0.2);">
+        <div class="container text-center">
+            <div class="logo" style="justify-content: center; margin-bottom: 1rem;">
+                <i class="fas fa-dragon"></i>
+                <span>DRARIUX NETWORK</span>
+            </div>
+            <p class="text-gray">© 2025 Drariux Network. Todos los derechos reservados.</p>
+            <p class="text-gray mt-1">Jablix Arena - Combates con monstruos NFT</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../../js/main.js"></script>
+    <script src="js/jablix.js"></script>
+</body>
+</html>
